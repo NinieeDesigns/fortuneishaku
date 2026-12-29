@@ -1,72 +1,34 @@
 # fortuneishaku.com
 
-Personal site, essays, and active ventures of **Fortune Yusuf Ishaku** (`fortuneishaku.com`), built with Next.js static export, self-hosted editorial typography (`Newsreader` and `IBM Plex Sans`), and custom interactive reading components.
+Personal site, essays, and active ventures of **Fortune Yusuf Ishaku** (`fortuneishaku.com`).
 
-## Design direction
+## V2 architecture — The Uyo Stage & Live Archive
 
-- **One-line definition of quality:** Reads like an independent founder’s live notebook and moves like a precision instrument built in Uyo.
-- **Signature interaction:** `BlurHighlightStatement` — editorial ink-bracketed phrases (`⌜` `⌝`) inspired by ReactBits’ Blur Highlight concept. Hovering, focusing, or tapping any highlighted phrase gently blurs surrounding text and reveals a live marginalia note with context and links.
-- **Built-in craft:** Subtle desktop ink cursor (`data-cursor`), keyboard-first Quick Jump menu (`/` or `Ctrl+K` / `⌘K`), interactive venture ledger, long-form reading progress bar, optional Focus Lens mode on essays, live Uyo (WAT) clock, and static `/rss.xml` feed.
-- **Zero interruptions:** No trackers, no cookie banners, no popups, no newsletter gates, no gradients.
+- **Spatial Stage (`/`):** Full-viewport interactive stage with an architectural top tick ruler, left thesis block, right vertical monochrome plate ribbon (expanding on hover/click into an overlapping display showcase), live Uyo WAT clock, and a rolling vertical odometer. Keyboard: `Space` / `ArrowRight` / `ArrowLeft` / `Enter` / `Escape`.
+- **Two-stage `BlurHighlight`:** Sharpens prose from `blur(8px)` + `0.30` opacity on entry, sweeps ink highlights left-to-right sequentially, and applies `hoverFocus` dimming to surrounding text and sibling marks. Syncs directly with the stage slits on Home.
+- **Bespoke `PlateArt` SVGs:** Eight flat monochrome + ink-blue geometric/halftone editorial plates (`uyo`, `applift`, `writing`, `pouch`, `power`, `modools`, `community`, `motion`) shared between the Home stage, `/projects`, and `/about`.
+- **Dual Cool Tone (`Ink` / `Paper`):** Switch between Obsidian Ink dark mode and Cool Archival Paper light mode (persisted in `localStorage` with zero flash). Both meet WCAG 2.2 AA.
+- **Opt-in Web Audio sound:** Subtle tactile micro-clicks synthesized via `AudioContext` (off by default, persisted in `localStorage`, disabled under `prefers-reduced-motion`).
+- **Archive Map (`Index`) & Quick Jump (`/` or `Ctrl+K`):** Full-site map with session exploration tracking (`Explored X / 11`).
 
-## Local development
+## Updating content (`src/content/`)
 
-```bash
-npm install
-npm run dev
-```
+| File | Controls |
+|---|---|
+| `src/content/stage.ts` | Home stage plates, tick ruler, and odometer entries. |
+| `src/content/essays.ts` | Essays, topics, quotes, `BlurHighlight` blocks, and `/rss.xml`. |
+| `src/content/ventures.ts` | Active builds (`Applift Labs`, `Pouch`, `Power Renting`, `Modools`, `Motion Capital`). |
+| `src/content/profile.ts` | `/about` statement and Community & recognition ledger. |
+| `src/content/now.ts` | `/now` snapshot. |
+| `src/content/site.ts` | Metadata, nav, and social links. |
 
-On Windows PowerShell where script execution is restricted, use `npm.cmd` and `npx.cmd`:
+## Scripts
 
 ```powershell
 npm.cmd install
 npm.cmd run dev
+npm.cmd run typecheck
+npm.cmd run build
 ```
 
-Production build (outputs static site to `out/`):
-
-```bash
-npm run typecheck
-npm run build
-```
-
-## Updating content without touching layout code
-
-Everything Fortune owns and updates lives inside `src/content/`:
-
-| File | What it controls |
-|---|---|
-| `src/content/site.ts` | Name, domain, location, coordinates, navigation, and social links (update placeholder handles here). |
-| `src/content/essays.ts` | Essays, topics, dates, reading times, pull quotes, and interactive `BlurHighlight` marginalia blocks. Adding an essay automatically updates `/writing`, Quick Jump (`/`), and `/rss.xml`. |
-| `src/content/ventures.ts` | Active ventures (`Applift Labs`, `Pouch`, `Power Renting`, `Modools`) and the quiet `Motion Capital` footnote. |
-| `src/content/profile.ts` | First-person `/about` statement plus the Community and recognition table (with room to grow). |
-| `src/content/now.ts` | Current snapshot for `/now` (following the `nownownow.com` convention). |
-
-### Adding a new essay
-
-1. Open `src/content/essays.ts`.
-2. Add a new object at the top of the `essays` array with a unique `slug`, `title`, ISO `date` (`YYYY-MM-DD`), `displayDate`, `topic`, `readingTime`, `summary`, and `blocks`.
-3. Run `npm run build` — the page `/writing/<slug>` and the updated `/rss.xml` feed are generated automatically.
-
-## Collaboration workflow
-
-1. Pull the latest changes before editing:
-   ```bash
-   git pull origin main
-   ```
-2. Make edits in `src/content/` (or create a feature branch for design/layout work).
-3. Verify locally:
-   ```bash
-   npm run typecheck
-   npm run build
-   ```
-4. Commit and push:
-   ```bash
-   git add .
-   git commit -m "Add essay: ..."
-   git push origin main
-   ```
-
-## Deployment
-
-Because `next.config.ts` uses `output: 'export'`, the site deploys cleanly as a static site to Vercel, Netlify, Cloudflare Pages, or GitHub Pages using `npm run build` and output directory `out`.
+Static export writes to `out/`.

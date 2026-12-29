@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PlateArt } from '@/components/PlateArt';
 import { profileContent } from '@/content/profile';
 import { siteConfig } from '@/content/site';
 import styles from './page.module.css';
@@ -7,15 +8,20 @@ import styles from './page.module.css';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'First-person statement by Fortune Yusuf Ishaku: Computer Engineering at UNIUYO, Applift Labs, Uyo roots, faith, community, and recognition.',
+    'Fortune Yusuf Ishaku: Computer Engineering at UNIUYO, Applift Labs, Uyo roots, community, and recognition.',
 };
 
 export default function AboutPage() {
   return (
     <div className={`container ${styles.page}`}>
-      <header className={styles.header}>
-        <h1>About</h1>
-        <p className={styles.declaration}>{profileContent.declaration}</p>
+      <header className={styles.hero}>
+        <div className={styles.heroText}>
+          <h1>About</h1>
+          <p className={styles.declaration}>{profileContent.declaration}</p>
+        </div>
+        <div className={styles.heroPlate}>
+          <PlateArt artId="uyo" active />
+        </div>
       </header>
 
       <section className={styles.story} aria-label="Statement">
@@ -26,12 +32,13 @@ export default function AboutPage() {
         ))}
       </section>
 
-      <section className={styles.tableSection} aria-labelledby="community-heading">
+      <section
+        id="records"
+        className={styles.tableSection}
+        aria-labelledby="community-heading"
+      >
         <div className={styles.sectionHead}>
           <h2 id="community-heading">Community and recognition</h2>
-          <p className={styles.sectionLead}>
-            Selected contributions, organizing roles, and awards along the way.
-          </p>
         </div>
 
         <div className={styles.tableWrap}>
@@ -61,22 +68,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={styles.contact} aria-labelledby="correspondence-heading">
-        <h2 id="correspondence-heading">Correspondence</h2>
+      <section className={styles.contact} aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Direct contact</h2>
         <p className={styles.contactCopy}>
-          {profileContent.growingNote} If you want to talk about a venture, an
-          essay, or building outside Lagos, write directly to{' '}
+          Write to{' '}
           <a href={`mailto:${siteConfig.email}`} className={styles.inlineLink}>
             {siteConfig.email}
           </a>
-          . No downloadable CV, no contact form funnel.
+          . No downloadable CV, no contact form.
         </p>
         <div className={styles.actions}>
           <Link href="/now" className="btn-quiet" data-cursor="Open">
-            See what I’m focused on now
+            Now
           </Link>
           <Link href="/writing" className="btn-quiet" data-cursor="Read">
-            Read recent essays
+            Writing
+          </Link>
+          <Link href="/projects" className="btn-quiet" data-cursor="Inspect">
+            Projects
           </Link>
         </div>
       </section>

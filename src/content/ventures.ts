@@ -1,5 +1,8 @@
+import type { PlateArtId } from './stage';
+
 export interface Venture {
   slug: string;
+  artId: PlateArtId;
   name: string;
   category: string;
   status: 'Operating' | 'Active build' | 'Forming';
@@ -10,88 +13,90 @@ export interface Venture {
   whereItStands: string;
   featured?: boolean;
   quiet?: boolean;
-  location?: string;
 }
 
+// Add new ventures here to surface them across /projects, Index, and Quick Jump.
 export const ventures: Venture[] = [
   {
     slug: 'applift-labs',
+    artId: 'applift',
     name: 'Applift Labs',
     category: 'Technology consultancy and venture builder',
     status: 'Operating',
     role: 'Founder and Managing Director',
-    location: 'Uyo, Akwa Ibom',
     summary:
-      'Software services, research, and product development built from Uyo for government parastatals, individuals, and established businesses.',
+      'Software services, research, and product development out of Uyo for government parastatals, individuals, and big businesses.',
     whatItIs:
-      'Applift Labs is the operating engine behind everything else I build. We partner with public institutions, private companies, and founders to research problems, engineer software, and spin out original products.',
+      'The operating engine behind everything else I build. We partner with public institutions, established companies, and founders to research bottlenecks, build software, and incubate original products.',
     whyImBuildingIt:
-      'Real markets outside Lagos are routinely underserved by serious technical teams. Running a disciplined consultancy keeps us close to paying problems, grounds our research in reality, and funds long-term product bets.',
+      'Serious technical teams skip markets outside Lagos. Running a consultancy keeps us next to real paying demand and funds long-term ventures.',
     whereItStands:
-      'Actively operating out of Uyo with client delivery across government parastatals, major businesses, and individual commissions, alongside internal venture incubation.',
+      'Operating full-time from Uyo across government parastatals, major businesses, and individual commissions.',
     featured: true,
   },
   {
     slug: 'pouch',
+    artId: 'pouch',
     name: 'Pouch',
     category: 'Identity infrastructure',
     status: 'Active build',
     role: 'Product and strategy',
     summary: 'Portable verified identity for Nigeria.',
     whatItIs:
-      'A portable identity layer that lets individuals verify once and present reliable proof across institutions without repeating the photocopy-and-waiting loop at every counter.',
+      'Verify once and carry trusted proof across institutions instead of repeating manual verification at every counter.',
     whyImBuildingIt:
-      'Broken verification creates a quiet tax on commerce, credit, and everyday dignity. Trust should travel with the person instead of resetting inside every database.',
+      'Repeated verification is a hidden tax on credit, onboarding, and everyday trust.',
     whereItStands:
-      'In active product development and validation, narrowing the simplest verification flows that ordinary institutions can actually adopt.',
+      'Active build and validation around minimal verification flows institutions will actually adopt.',
   },
   {
     slug: 'power-renting',
+    artId: 'power',
     name: 'Power Renting',
     category: 'Energy infrastructure',
     status: 'Active build',
     role: 'Venture architecture',
     summary: 'Power-as-a-Service for Nigerian businesses.',
     whatItIs:
-      'A service model that turns electricity reliability into a predictable operating expense for businesses, replacing heavy upfront hardware spend with dependable access.',
+      'Turns electricity uptime into a predictable operating expense instead of a heavy upfront hardware trap.',
     whyImBuildingIt:
-      'Digital ambition stalls when businesses act as their own mini utility companies. Removing upfront energy capital traps lets shops and teams stay open and focus on their actual trade.',
+      'Shops and teams stall when they have to become their own tiny utility companies before serving customers.',
     whereItStands:
-      'Refining unit economics, deployment design, and early commercial partnerships around business clusters with clear, measurable load needs.',
+      'Refining unit economics, deployment design, and early commercial pilots around predictable business clusters.',
   },
   {
     slug: 'modools',
+    artId: 'modools',
     name: 'Modools',
     category: 'Higher education tools',
     status: 'Active build',
     role: 'Founder',
     summary: 'Digitized lab manuals for Nigerian universities.',
     whatItIs:
-      'Structured digital laboratory manuals built for the practical realities of Nigerian university departments, making coursework, submissions, and tracking legible on mobile phones.',
+      'Structured mobile-first lab manuals built for how Nigerian university departments run practicals and submissions.',
     whyImBuildingIt:
-      'Being a Computer Engineering student at UNIUYO means living inside paper-heavy lab workflows every semester. Fixing the tools students touch weekly removes needless friction from technical education.',
+      'Living inside paper lab workflows as a Computer Engineering student at UNIUYO makes the friction obvious every semester.',
     whereItStands:
-      'Iterating from direct campus experience ahead of broader departmental rollout.',
+      'Iterating from direct campus use ahead of broader departmental rollout.',
   },
   {
     slug: 'motion-capital',
+    artId: 'motion',
     name: 'Motion Capital',
     category: 'Directional fund',
     status: 'Forming',
     role: 'Long-term thesis',
-    summary:
-      'An early-stage, directional fund held quietly in the background while the operating track record compounds.',
+    summary: 'Early-stage directional fund held quietly behind operating proof.',
     whatItIs:
-      'A future investment vehicle focused on grounded builders solving tangible African market bottlenecks outside the usual hype corridors.',
+      'A future investment vehicle backing grounded builders solving tangible African market constraints.',
     whyImBuildingIt:
-      'Capital matters most when paired with operators who have built in hard markets themselves. Earning the right to back others starts with doing the operating work first.',
+      'Capital carries weight only when paired with real operating history in hard markets.',
     whereItStands:
-      'Early and directional. Not raising loudly; taking notes, building relationships, and putting operating proof ahead of headlines.',
+      'Early and directional. Not raising loudly.',
     quiet: true,
   },
 ];
 
-export const activeVentures = ventures.filter((v) => !v.quiet);
 export const leadVenture = ventures.find((v) => v.featured);
 export const secondaryActiveVentures = ventures.filter(
   (v) => !v.featured && !v.quiet

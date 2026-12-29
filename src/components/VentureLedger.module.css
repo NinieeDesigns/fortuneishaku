@@ -4,12 +4,23 @@
 }
 
 .leadCard {
+  display: grid;
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(24px, 4vw, 48px);
+  overflow: hidden;
+}
+
+.leadArt {
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--line);
+}
+
+.leadContent {
+  padding: clamp(24px, 4vw, 40px);
   display: grid;
   gap: var(--space-6);
+  align-content: start;
 }
 
 .leadTop {
@@ -42,7 +53,6 @@
 .leadMeta {
   display: grid;
   gap: var(--space-1);
-  text-align: left;
 }
 
 .statusOperating {
@@ -60,20 +70,16 @@
 
 .leadSummary {
   font-family: var(--font-serif);
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
   line-height: 1.48;
   color: var(--text);
-  max-width: 58ch;
-}
-
-.leadAction {
-  display: flex;
+  max-width: 56ch;
 }
 
 .detailGrid {
   display: grid;
   gap: var(--space-6);
-  padding-top: var(--space-4);
+  padding-top: var(--space-2);
 }
 
 .detailCol {
@@ -113,20 +119,29 @@
 
 .rowTrigger {
   width: 100%;
-  min-height: 68px;
+  min-height: 84px;
   padding: var(--space-4) 0;
   background: transparent;
   border: none;
   color: var(--text);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
   grid-template-areas:
-    'name status toggle'
-    'summary summary toggle';
+    'thumb name toggle'
+    'thumb summary toggle';
   align-items: center;
-  gap: var(--space-2) var(--space-4);
+  gap: 2px var(--space-4);
   text-align: left;
   transition: color var(--dur-fast) var(--ease-out);
+}
+
+.rowThumb {
+  grid-area: thumb;
+  width: 56px;
+  height: 70px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .rowTrigger:hover .rowName {
@@ -140,6 +155,7 @@
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--text);
+  align-self: end;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
@@ -149,9 +165,11 @@
   font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--text-muted);
+  align-self: start;
 }
 
 .rowStatus {
+  display: none;
   grid-area: status;
   font-family: var(--font-sans);
   font-size: var(--text-xs);
@@ -197,11 +215,27 @@
 /* Quiet footnote block for Motion Capital */
 .quietBlock {
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-6) var(--space-8);
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  padding: var(--space-6);
   background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  max-width: 62ch;
+  max-width: 64ch;
+}
+
+.quietThumb {
+  width: 72px;
+  height: 92px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.quietText {
+  display: grid;
+  gap: var(--space-2);
 }
 
 .quietHead {
@@ -227,37 +261,54 @@
 .quietCopy {
   font-family: var(--font-serif);
   font-size: var(--text-base);
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
 .quietDetail {
   font-family: var(--font-sans);
   font-size: var(--text-sm);
-  line-height: 1.5;
   color: var(--text-subtle);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 860px) {
+  .leadCard {
+    grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.35fr);
+  }
+
+  .leadArt {
+    aspect-ratio: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+  }
+
   .leadMeta {
     text-align: right;
   }
 
   .detailGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-8);
+    gap: var(--space-6);
   }
 
   .rowTrigger {
-    grid-template-columns: minmax(180px, 0.9fr) minmax(0, 1.8fr) auto auto;
-    grid-template-areas: 'name summary status toggle';
-    padding-block: var(--space-6);
+    grid-template-columns: 60px minmax(180px, 0.85fr) minmax(0, 1.7fr) auto auto;
+    grid-template-areas: 'thumb name summary status toggle';
+    gap: var(--space-4);
+    padding-block: var(--space-5);
   }
-}
 
-@media (max-width: 640px) {
-  .quietBlock {
-    padding: var(--space-6);
+  .rowName,
+  .rowSummary {
+    align-self: center;
+  }
+
+  .rowStatus {
+    display: inline;
+  }
+
+  .panelInner .detailGrid {
+    padding-left: calc(60px + var(--space-4));
   }
 }
 

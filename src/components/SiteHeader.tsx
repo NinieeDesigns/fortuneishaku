@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/content/site';
+import { useExperience } from '@/lib/experience';
 import styles from './SiteHeader.module.css';
 
-interface SiteHeaderProps {
-  onOpenJump: () => void;
-}
-
-export function SiteHeader({ onOpenJump }: SiteHeaderProps) {
+export function SiteHeader() {
   const pathname = usePathname();
+  const { tone, toggleTone, soundOn, toggleSound, setIndexOpen, setJumpOpen } =
+    useExperience();
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -31,10 +30,8 @@ export function SiteHeader({ onOpenJump }: SiteHeaderProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className={styles.header}>
@@ -64,31 +61,55 @@ export function SiteHeader({ onOpenJump }: SiteHeaderProps) {
               </Link>
             );
           })}
+        </nav>
+
+        <div className={styles.controls}>
           <button
             type="button"
-            className={styles.jumpButton}
-            onClick={onOpenJump}
+            className={styles.ctrlBtn}
+            onClick={() => setIndexOpen(true)}
+            data-cursor="Map"
+          >
+            Index
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.ctrlBtn} ${styles.hideMobile}`}
+            aria-pressed={tone === 'light'}
+            aria-label={`Switch color tone. Currently ${tone}`}
+            onClick={toggleTone}
+          >
+            {tone === 'dark' ? 'Paper' : 'Ink'}
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.ctrlBtn} ${styles.hideMobile} ${
+              soundOn ? styles.ctrlActive : ''
+            }`}
+            aria-pressed={soundOn}
+            aria-label={soundOn ? 'Mute interface sounds' : 'Enable interface sounds'}
+            onClick={toggleSound}
+          >
+            {soundOn ? 'Sound on' : 'Sound'}
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.ctrlBtn} ${styles.hideMobile}`}
+            onClick={() => setJumpOpen(true)}
             data-cursor="Jump"
             aria-label="Open quick jump menu"
           >
             <span>Jump</span>
             <kbd className={styles.kbd}>/</kbd>
           </button>
-        </nav>
 
-        <div className={styles.mobileControls}>
-          <button
-            type="button"
-            className={styles.mobileJump}
-            onClick={onOpenJump}
-            aria-label="Open quick jump menu"
-          >
-            Jump
-          </button>
           <button
             ref={toggleRef}
             type="button"
-            className={styles.menuToggle}
+            className={`${styles.ctrlBtn} ${styles.mobileOnly}`}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -102,9 +123,9 @@ export function SiteHeader({ onOpenJump }: SiteHeaderProps) {
         <nav
           id="mobile-navigation"
           className={styles.mobileDrawer}
-          aria-label="Mobile primary"
+          aria-label="Mobile navigation"
         >
-          <div className="container">
+          <div className={`container ${styles.mobileInner}`}>
             <ul className={styles.mobileList}>
               {siteConfig.nav.map((item) => {
                 const active = isActive(item.href);
@@ -118,15 +139,41 @@ export function SiteHeader({ onOpenJump }: SiteHeaderProps) {
                       aria-current={active ? 'page' : undefined}
                       onClick={() => setMenuOpen(false)}
                     >
-                      <span>{item.label}</span>
-                      <span className={styles.mobileDesc}>
-                        {item.description}
-                      </span>
+                      {item.label}
                     </Link>
                   </li>
                 );
               })}
             </ul>
+
+            <div className={styles.mobileUtils}>
+              <button
+                type="button"
+                className={styles.ctrlBtn}
+                aria-pressed={tone === 'light'}
+                onClick={toggleTone}
+              >
+                {tone === 'dark' ? 'Paper tone' : 'Ink tone'}
+              </button>
+              <button
+                type="button"
+                className={`${styles.ctrlBtn} ${soundOn ? styles.ctrlActive : ''}`}
+                aria-pressed={soundOn}
+                onClick={toggleSound}
+              >
+                {soundOn ? 'Sound on' : 'Sound off'}
+              </button>
+              <button
+                type="button"
+                className={styles.ctrlBtn}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setJumpOpen(true);
+                }}
+              >
+                Jump
+              </button>
+            </div>
           </div>
         </nav>
       ) : null}

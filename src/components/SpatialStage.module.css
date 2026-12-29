@@ -1,0 +1,467 @@
+.stage {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: calc(100svh - var(--header-height));
+  gap: var(--space-6);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-6);
+}
+
+/* Architectural Tick Ruler */
+.rulerBar {
+  display: flex;
+  justify-content: center;
+}
+
+.ruler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 10px);
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: var(--space-1);
+}
+
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  min-width: 24px;
+  padding-inline: 4px;
+  background: transparent;
+  border: none;
+  color: var(--text-subtle);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.tick:active {
+  transform: scale(0.95);
+}
+
+.tickLine {
+  width: 1px;
+  height: 14px;
+  background-color: var(--line-strong);
+  transition:
+    width var(--dur-mid) var(--ease-out),
+    height var(--dur-mid) var(--ease-out),
+    background-color var(--dur-mid) var(--ease-out);
+}
+
+.tick:hover .tickLine {
+  height: 22px;
+  background-color: var(--text);
+}
+
+.tickActive .tickLine {
+  width: 24px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+.tickLabel {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Main Stage Canvas */
+.canvas {
+  display: grid;
+  align-items: center;
+}
+
+.overview {
+  display: grid;
+  gap: var(--space-8);
+  align-items: stretch;
+}
+
+.thesisCol {
+  display: grid;
+  gap: var(--space-8);
+  align-content: space-between;
+}
+
+.activeSummary {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  max-width: 48ch;
+}
+
+.summaryHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.summaryTitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.summaryMeta {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--accent);
+}
+
+.summaryLine {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.summaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  padding-top: var(--space-1);
+}
+
+/* Slit Ribbon (Aristide Benoist x Jordan Stella) */
+.slitRibbon {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-2);
+}
+
+.slit {
+  position: relative;
+  flex: 0 0 220px;
+  height: 300px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  overflow: hidden;
+  text-align: left;
+  scroll-snap-align: start;
+  transition:
+    flex-grow 320ms var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.slit:active {
+  transform: scale(0.985);
+}
+
+.slitActive {
+  border-color: var(--accent);
+}
+
+.slitArt {
+  position: absolute;
+  inset: 0;
+}
+
+.slitTag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 3px 8px;
+  background-color: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.2;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.slitActive .slitTag {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.slitTitle {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  padding: 6px 10px;
+  background-color: var(--bg);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Expanded Showcase Mode */
+.showcase {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.showcaseFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.plateTab {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  padding: 4px 10px;
+  background-color: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.showcaseOverlay {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.showcaseTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6.2vw, 5.25rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.showcaseBody {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 48ch;
+}
+
+.showcaseStatus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.statusSep {
+  color: var(--text-subtle);
+}
+
+.showcaseLine {
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 1.9vw, 1.375rem);
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.showcaseActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+/* Bottom Perimeter Strip */
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.locationBlock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+}
+
+.locPrimary {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.locSecondary {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--text-subtle);
+}
+
+.controlsBlock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Rolling Numeric Odometer (Kenta Toshikura) */
+.odometer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.odometerViewport {
+  height: 1.35em;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.odometerTrack {
+  display: grid;
+  transition: transform 280ms var(--ease-out);
+}
+
+.odometerDigit {
+  height: 1.35em;
+  line-height: 1.35em;
+  display: block;
+}
+
+.odometerSep,
+.odometerTotal {
+  color: var(--text-subtle);
+  font-weight: 400;
+}
+
+.stepGroup {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.stepBtn {
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.stepBtn:hover {
+  background-color: var(--surface-raised);
+  border-color: var(--accent);
+}
+
+.stepBtn:active {
+  transform: scale(0.96);
+}
+
+@media (min-width: 960px) {
+  .overview {
+    grid-template-columns: minmax(340px, 0.85fr) minmax(0, 1.35fr);
+    gap: var(--space-12);
+    align-items: stretch;
+    min-height: min(560px, 68svh);
+  }
+
+  .slitRibbon {
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .slit {
+    flex: 1 1 0;
+    min-width: 58px;
+    height: 100%;
+    min-height: 440px;
+  }
+
+  .slitActive {
+    flex: 3.1 1 0;
+  }
+
+  .slitTag {
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .slitActive .slitTag {
+    opacity: 1;
+  }
+
+  .slitTitle {
+    left: var(--space-3);
+    right: auto;
+    bottom: var(--space-3);
+  }
+
+  .showcase {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: var(--space-8);
+  }
+
+  .showcaseFrame {
+    aspect-ratio: 4 / 3;
+    max-height: 64svh;
+  }
+
+  .showcaseOverlay {
+    margin-left: calc(-1 * var(--space-16));
+    position: relative;
+    z-index: 2;
+  }
+
+  .showcaseTitle {
+    background-color: var(--bg);
+    padding: var(--space-2) var(--space-4) var(--space-2) 0;
+    width: fit-content;
+    border-radius: var(--radius-sm);
+  }
+
+  .showcaseBody {
+    padding-left: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slit,
+  .odometerTrack,
+  .tickLine {
+    transition: none;
+  }
+}

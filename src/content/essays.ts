@@ -2,6 +2,7 @@ export interface HighlightSegment {
   type: 'text' | 'highlight';
   content: string;
   id?: string;
+  plateId?: string;
   meta?: string;
   note?: string;
   href?: string;

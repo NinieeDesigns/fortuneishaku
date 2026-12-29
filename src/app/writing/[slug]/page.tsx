@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BlurHighlightStatement } from '@/components/BlurHighlightStatement';
+import { BlurHighlight } from '@/components/BlurHighlight';
+import { EssayTracker } from '@/components/EssayTracker';
 import { ReadingEnhancements } from '@/components/ReadingEnhancements';
 import { essays, getAdjacentEssays, getEssayBySlug } from '@/content/essays';
 import styles from './page.module.css';
@@ -43,6 +44,8 @@ export default async function EssayPage({ params }: EssayPageProps) {
 
   return (
     <article className={`container ${styles.article}`}>
+      <EssayTracker slug={essay.slug} />
+
       <div className={styles.backRow}>
         <Link href="/writing" className="btn-quiet" data-cursor="Back">
           Back to Writing
@@ -99,10 +102,12 @@ export default async function EssayPage({ params }: EssayPageProps) {
           if (block.type === 'highlight') {
             return (
               <div key={index} className={styles.highlightWrap}>
-                <BlurHighlightStatement
+                <BlurHighlight
                   segments={block.segments}
+                  variant="underline"
+                  size="prose"
                   defaultId={block.defaultId}
-                  variant="prose"
+                  showMarginalia
                 />
               </div>
             );
@@ -123,7 +128,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
             className={styles.adjLink}
             data-cursor="Read"
           >
-            <span className={styles.adjLabel}>Previous essay</span>
+            <span className={styles.adjLabel}>Previous</span>
             <span className={styles.adjTitle}>{previous.title}</span>
           </Link>
         ) : (
@@ -135,7 +140,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
             className={`${styles.adjLink} ${styles.adjNext}`}
             data-cursor="Read"
           >
-            <span className={styles.adjLabel}>Next essay</span>
+            <span className={styles.adjLabel}>Next</span>
             <span className={styles.adjTitle}>{next.title}</span>
           </Link>
         ) : null}

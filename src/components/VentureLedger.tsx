@@ -1,23 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import {
   leadVenture,
   quietVenture,
   secondaryActiveVentures,
   type Venture,
 } from '@/content/ventures';
+import { useExperience } from '@/lib/experience';
+import { PlateArt } from './PlateArt';
 import styles from './VentureLedger.module.css';
 
-interface VentureLedgerProps {
-  mode?: 'preview' | 'full';
-}
-
-export function VentureLedger({ mode = 'full' }: VentureLedgerProps) {
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(
-    mode === 'full' ? 'pouch' : null
-  );
+export function VentureLedger() {
+  const { triggerTick, markExplored } = useExperience();
+  const [expandedSlug, setExpandedSlug] = useState<string | null>('pouch');
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
   const renderDetails = (venture: Venture) => (
@@ -41,32 +37,26 @@ export function VentureLedger({ mode = 'full' }: VentureLedgerProps) {
     <div className={styles.wrap}>
       {leadVenture ? (
         <article id={leadVenture.slug} className={styles.leadCard}>
-          <div className={styles.leadTop}>
-            <div className={styles.leadTitleGroup}>
-              <h3 className={styles.leadName}>{leadVenture.name}</h3>
-              <p className={styles.leadCategory}>{leadVenture.category}</p>
-            </div>
-            <div className={styles.leadMeta}>
-              <span className={styles.statusOperating}>{leadVenture.status}</span>
-              <span className={styles.roleText}>{leadVenture.role}</span>
-            </div>
+          <div className={styles.leadArt}>
+            <PlateArt artId={leadVenture.artId} active />
           </div>
-
-          <p className={styles.leadSummary}>{leadVenture.summary}</p>
-
-          {mode === 'full' ? (
-            renderDetails(leadVenture)
-          ) : (
-            <div className={styles.leadAction}>
-              <Link
-                href={`/projects#${leadVenture.slug}`}
-                className="btn-quiet"
-                data-cursor="Inspect"
-              >
-                Read the full operating picture
-              </Link>
+          <div className={styles.leadContent}>
+            <div className={styles.leadTop}>
+              <div className={styles.leadTitleGroup}>
+                <h2 className={styles.leadName}>{leadVenture.name}</h2>
+                <p className={styles.leadCategory}>{leadVenture.category}</p>
+              </div>
+              <div className={styles.leadMeta}>
+                <span className={styles.statusOperating}>
+                  {leadVenture.status}
+                </span>
+                <span className={styles.roleText}>{leadVenture.role}</span>
+              </div>
             </div>
-          )}
+
+            <p className={styles.leadSummary}>{leadVenture.summary}</p>
+            {renderDetails(leadVenture)}
+          </div>
         </article>
       ) : null}
 
@@ -74,7 +64,7 @@ export function VentureLedger({ mode = 'full' }: VentureLedgerProps) {
         className={styles.ledger}
         onMouseLeave={() => setHoveredSlug(null)}
         role="region"
-        aria-label="Other active ventures"
+        aria-label="Active product builds"
       >
         {secondaryActiveVentures.map((venture) => {
           const isOpen = expandedSlug === venture.slug;
@@ -95,12 +85,20 @@ export function VentureLedger({ mode = 'full' }: VentureLedgerProps) {
                 data-cursor={isOpen ? 'Close' : 'Inspect'}
                 onFocus={() => setHoveredSlug(venture.slug)}
                 onBlur={() => setHoveredSlug(null)}
-                onClick={() =>
+                onClick={() => {
+                  triggerTick();
+                  markExplored(venture.slug);
                   setExpandedSlug((current) =>
                     current === venture.slug ? null : venture.slug
-                  )
-                }
+                  );
+                }}
               >
+                <span className={styles.rowThumb}>
+                  <PlateArt
+                    artId={venture.artId}
+                    active={isOpen || hoveredSlug === venture.slug}
+                  />
+                </span>
                 <span className={styles.rowName}>{venture.name}</span>
                 <span className={styles.rowSummary}>{venture.summary}</span>
                 <span className={styles.rowStatus}>{venture.status}</span>
@@ -123,14 +121,17 @@ export function VentureLedger({ mode = 'full' }: VentureLedgerProps) {
 
       {quietVenture ? (
         <aside id={quietVenture.slug} className={styles.quietBlock}>
-          <div className={styles.quietHead}>
-            <h3 className={styles.quietName}>{quietVenture.name}</h3>
-            <span className={styles.quietStatus}>Eventually, a fund</span>
+          <div className={styles.quietThumb}>
+            <PlateArt artId={quietVenture.artId} />
           </div>
-          <p className={styles.quietCopy}>{quietVenture.summary}</p>
-          {mode === 'full' ? (
+          <div className={styles.quietText}>
+            <div className={styles.quietHead}>
+              <h2 className={styles.quietName}>{quietVenture.name}</h2>
+              <span className={styles.quietStatus}>Eventually, a fund</span>
+            </div>
+            <p className={styles.quietCopy}>{quietVenture.summary}</p>
             <p className={styles.quietDetail}>{quietVenture.whereItStands}</p>
-          ) : null}
+          </div>
         </aside>
       ) : null}
     </div>

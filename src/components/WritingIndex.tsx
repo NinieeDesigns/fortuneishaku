@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { essays, essayTopics, type EssayTopic } from '@/content/essays';
+import { useExperience } from '@/lib/experience';
 import styles from './WritingIndex.module.css';
 
 export function WritingIndex() {
+  const { explored, triggerTick } = useExperience();
   const [selectedTopic, setSelectedTopic] = useState<'All' | EssayTopic>('All');
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
@@ -25,7 +27,10 @@ export function WritingIndex() {
               type="button"
               className={`${styles.filterBtn} ${active ? styles.filterActive : ''}`}
               aria-pressed={active}
-              onClick={() => setSelectedTopic(topic)}
+              onClick={() => {
+                triggerTick();
+                setSelectedTopic(topic);
+              }}
             >
               {topic}
             </button>
@@ -33,12 +38,10 @@ export function WritingIndex() {
         })}
       </div>
 
-      <div
-        className={styles.list}
-        onMouseLeave={() => setHoveredSlug(null)}
-      >
+      <div className={styles.list} onMouseLeave={() => setHoveredSlug(null)}>
         {visibleEssays.map((essay) => {
           const isDimmed = hoveredSlug !== null && hoveredSlug !== essay.slug;
+          const isRead = explored.includes(`essay:${essay.slug}`);
           return (
             <article
               key={essay.slug}
@@ -52,18 +55,13 @@ export function WritingIndex() {
                 onFocus={() => setHoveredSlug(essay.slug)}
                 onBlur={() => setHoveredSlug(null)}
               >
-                <div className={styles.meta}>
-                  <time dateTime={essay.date} className="tabular">
-                    {essay.displayDate}
-                  </time>
-                  <span>{essay.topic}</span>
-                </div>
-                <div className={styles.content}>
-                  <h2 className={styles.title}>{essay.title}</h2>
-                  <p className={styles.summary}>{essay.summary}</p>
-                </div>
-                <span className={`${styles.readingTime} tabular`}>
-                  {essay.readingTime}
+                <time dateTime={essay.date} className={`${styles.date} tabular`}>
+                  {essay.displayDate}
+                </time>
+                <h2 className={styles.title}>{essay.title}</h2>
+                <span className={styles.topic}>{essay.topic}</span>
+                <span className={`${styles.meta} tabular`}>
+                  {isRead ? 'Read' : essay.readingTime}
                 </span>
               </Link>
             </article>

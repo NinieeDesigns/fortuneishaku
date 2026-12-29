@@ -6,7 +6,7 @@ import styles from './page.module.css';
 export const metadata: Metadata = {
   title: 'Writing',
   description:
-    'Essays and field notes by Fortune Yusuf Ishaku on markets, infrastructure, faith, Nigeria, and building products from Uyo.',
+    'Essays by Fortune Yusuf Ishaku on markets, infrastructure, faith, and building from Uyo.',
 };
 
 export default function WritingPage() {
@@ -15,12 +15,11 @@ export default function WritingPage() {
       <header className={styles.header}>
         <h1>Writing</h1>
         <p className={styles.lead}>
-          Essays and thoughts on faith, markets, infrastructure, Nigeria, and
-          product building. Written like thinking out loud to a sharp friend.
+          Direct essays on markets, power, faith, and product building.
         </p>
         <div className={styles.feedRow}>
           <a href={siteConfig.rssPath} className="btn-quiet" data-cursor="Open">
-            Subscribe via RSS feed
+            RSS feed
           </a>
         </div>
       </header>

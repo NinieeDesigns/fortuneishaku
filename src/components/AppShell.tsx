@@ -1,12 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { useExperience } from '@/lib/experience';
 import { SiteHeader } from './SiteHeader';
+import { SiteFooter } from './SiteFooter';
 import { CommandJump } from './CommandJump';
+import { ArchiveIndex } from './ArchiveIndex';
 import { InkCursor } from './InkCursor';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const [jumpOpen, setJumpOpen] = useState(false);
+  const pathname = usePathname();
+  const { jumpOpen, setJumpOpen, setIndexOpen } = useExperience();
+  const isHome = pathname === '/';
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -18,24 +24,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setJumpOpen((prev) => !prev);
+        setIndexOpen(false);
+        setJumpOpen(!jumpOpen);
         return;
       }
 
       if (event.key === '/' && !isTyping && !event.metaKey && !event.ctrlKey) {
         event.preventDefault();
+        setIndexOpen(false);
         setJumpOpen(true);
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [jumpOpen, setIndexOpen, setJumpOpen]);
 
   return (
     <>
-      <SiteHeader onOpenJump={() => setJumpOpen(true)} />
+      <SiteHeader />
       <main id="main-content">{children}</main>
+      {isHome ? null : <SiteFooter />}
+      <ArchiveIndex />
       <CommandJump open={jumpOpen} onClose={() => setJumpOpen(false)} />
       <InkCursor />
     </>

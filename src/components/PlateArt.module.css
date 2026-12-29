@@ -1,0 +1,63 @@
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas {
+  fill: var(--surface);
+}
+
+.fillSurface {
+  fill: var(--surface-raised);
+}
+
+.dot {
+  fill: var(--line-strong);
+  opacity: 0.45;
+}
+
+.strokeMuted {
+  stroke: var(--line-strong);
+  opacity: 0.55;
+}
+
+.strokeBase {
+  stroke: var(--text-muted);
+  opacity: 0.8;
+}
+
+.accentLayer {
+  opacity: 0.28;
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+
+.active .accentLayer {
+  opacity: 1;
+}
+
+.strokeAccent {
+  stroke: var(--accent);
+}
+
+.fillAccent {
+  fill: var(--accent);
+}
+
+.fillAccentSoft {
+  fill: var(--mark-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accentLayer {
+    transition: none;
+  }
+}

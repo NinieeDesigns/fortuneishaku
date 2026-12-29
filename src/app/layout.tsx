@@ -6,8 +6,8 @@ import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import './globals.css';
 import { siteConfig } from '@/content/site';
+import { ExperienceProvider } from '@/lib/experience';
 import { AppShell } from '@/components/AppShell';
-import { SiteFooter } from '@/components/SiteFooter';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domain),
@@ -43,19 +43,25 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const toneInitScript = `(function(){try{var t=localStorage.getItem('fi-tone');document.documentElement.dataset.tone=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.tone='dark';}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: toneInitScript }} />
+      </head>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <AppShell>{children}</AppShell>
-        <SiteFooter />
+        <ExperienceProvider>
+          <AppShell>{children}</AppShell>
+        </ExperienceProvider>
       </body>
     </html>
   );

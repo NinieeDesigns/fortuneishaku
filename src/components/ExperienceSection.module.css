@@ -1,0 +1,200 @@
+.section {
+  padding-block: clamp(72px, 12vw, 144px);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(40px, 7vw, 80px);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 58ch;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 0.94;
+  color: var(--text);
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  color: var(--text-muted);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.rowWrap {
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  width: 100%;
+  min-height: 72px;
+  padding: var(--space-4) 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'org arrow'
+    'role arrow'
+    'period arrow';
+  gap: 2px var(--space-4);
+  align-items: center;
+  text-align: left;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.rowActive .org,
+.row:hover .org {
+  color: var(--accent);
+}
+
+.period {
+  grid-area: period;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--text-subtle);
+}
+
+.org {
+  grid-area: org;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--text);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.role {
+  grid-area: role;
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.arrow {
+  grid-area: arrow;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--text-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  transition:
+    transform 360ms var(--ease-snappy),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.rowActive .arrow,
+.row:hover .arrow {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+.preview {
+  display: grid;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.previewArt {
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--line);
+}
+
+.previewBody {
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.previewTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+}
+
+.previewKind {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.previewPeriod {
+  color: var(--text-subtle);
+}
+
+.previewOrg {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.previewRole {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.previewDetail {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--text-muted);
+  padding-top: var(--space-2);
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.78fr);
+    gap: var(--space-12);
+  }
+
+  .row {
+    grid-template-columns: 112px minmax(0, 0.95fr) minmax(0, 1.15fr) 32px;
+    grid-template-areas: 'period org role arrow';
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+  }
+
+  .preview {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+
+  .rowActive .arrow,
+  .row:hover .arrow {
+    transform: none;
+  }
+}

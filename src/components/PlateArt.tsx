@@ -1,4 +1,4 @@
-import type { PlateArtId } from '@/content/stage';
+import type { PlateArtId } from '@/content/portfolio';
 import styles from './PlateArt.module.css';
 
 interface PlateArtProps {

@@ -1,0 +1,165 @@
+.footer {
+  background-color: var(--bg);
+  color: var(--text);
+  padding-top: clamp(72px, 12vw, 144px);
+  padding-bottom: var(--space-6);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(48px, 8vw, 96px);
+}
+
+.topGrid {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.markCol {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  max-width: 42ch;
+}
+
+.monogram {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.note {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.linksCol {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.linkRow {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.linkKey {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--text-subtle);
+}
+
+.emailLink {
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 6px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  word-break: break-word;
+}
+
+.plainVal {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--text);
+}
+
+.socialList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.socialLink {
+  color: var(--text);
+}
+
+.wordmark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.24em;
+  font-family: var(--font-display);
+  font-size: var(--text-monument);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.surname {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.bottomBar {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: var(--text-subtle);
+}
+
+.bottomLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--text-muted);
+}
+
+.bottomCenter {
+  color: var(--text-subtle);
+}
+
+.topBtn {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.topBtn:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 860px) {
+  .topGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--space-16);
+  }
+
+  .bottomBar {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .bottomCenter {
+    text-align: center;
+  }
+
+  .topBtn {
+    justify-self: end;
+  }
+}

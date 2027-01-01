@@ -1,9 +1,8 @@
-:root,
-:root[data-tone='dark'] {
-  /* Obsidian Ink (default) — verified WCAG 2.2 AA */
-  --bg: #0B0D11;
-  --surface: #11151C;
-  --surface-raised: #171C26;
+:root {
+  /* Dark obsidian canvas — verified WCAG 2.2 AA */
+  --bg: #080A0F;
+  --surface: #10141D;
+  --surface-raised: #171D2A;
 
   --text: #EDF1F7;
   --text-muted: #99A3B2;
@@ -13,55 +12,28 @@
   --accent-fill: #2260DB;
   --accent-fill-hover: #2A6BE8;
   --accent-on-fill: #FFFFFF;
-  --mark-bg: rgba(34, 96, 219, 0.28);
+  --mark-bg: rgba(34, 96, 219, 0.24);
 
   --line: #232A36;
   --line-strong: #516078;
   --focus: #84B6FF;
   --danger: #FF7B89;
-  --backdrop: rgba(11, 13, 17, 0.88);
-  color-scheme: dark;
-}
+  --blend-ink: #F2F5FA;
 
-:root[data-tone='light'] {
-  /* Cool Archival Paper — verified WCAG 2.2 AA */
-  --bg: #F2F5FA;
-  --surface: #E6ECF5;
-  --surface-raised: #DCE4F0;
-
-  --text: #0C121D;
-  --text-muted: #3E4B5E;
-  --text-subtle: #516075;
-
-  --accent: #1550C4;
-  --accent-fill: #1550C4;
-  --accent-fill-hover: #1042A6;
-  --accent-on-fill: #FFFFFF;
-  --mark-bg: rgba(21, 80, 196, 0.14);
-
-  --line: #C5D0E0;
-  --line-strong: #64748B;
-  --focus: #0F43AB;
-  --danger: #B91C2C;
-  --backdrop: rgba(242, 245, 250, 0.90);
-  color-scheme: light;
-}
-
-:root {
-  /* Typography — self-hosted via Fontsource */
+  /* Two self-hosted font families */
+  --font-display: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif;
   --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
-  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Modular rem scale */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-body: 1.125rem;
-  --text-lg: 1.3125rem;
-  --text-xl: 1.625rem;
-  --text-2xl: 2.125rem;
-  --text-3xl: clamp(2.125rem, 4.4vw, 3.375rem);
-  --text-display: clamp(2.375rem, 5.2vw, 4.25rem);
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 4vw, 3.25rem);
+  --text-3xl: clamp(2.5rem, 6vw, 5.25rem);
+  --text-monument: clamp(3.5rem, 12.6vw, 12.5rem);
 
   /* Spacing scale */
   --space-1: 4px;
@@ -79,19 +51,43 @@
   /* Layout */
   --container-max: 1400px;
   --measure: 65ch;
-  --gutter: clamp(16px, 3.5vw, 40px);
-  --header-height: 64px;
+  --gutter: clamp(16px, 4vw, 56px);
 
-  /* Shape — three restrained radii */
+  /* Shape */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* Motion — fast, interruptible ease-out */
+  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 170ms;
-  --dur-mid: 260ms;
-  --dur-reveal: 360ms;
+  --ease-snappy: cubic-bezier(0.11, 0.82, 0.39, 0.92);
+  --dur-fast: 180ms;
+  --dur-mid: 300ms;
+  --dur-reveal: 400ms;
+}
+
+/* Cool archival paper contrast band — verified WCAG 2.2 AA */
+.bandLight {
+  --bg: #F2F5FA;
+  --surface: #E6ECF5;
+  --surface-raised: #DCE4F0;
+
+  --text: #0C121D;
+  --text-muted: #3E4B5E;
+  --text-subtle: #516075;
+
+  --accent: #1550C4;
+  --accent-fill: #1550C4;
+  --accent-fill-hover: #1042A6;
+  --accent-on-fill: #FFFFFF;
+  --mark-bg: rgba(21, 80, 196, 0.14);
+
+  --line: #C5D0E0;
+  --line-strong: #64748B;
+  --focus: #0F43AB;
+
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 *,
@@ -103,18 +99,24 @@
 html {
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 100%;
-  scroll-behavior: smooth;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
   margin: 0;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-serif);
@@ -124,9 +126,6 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color var(--dur-mid) var(--ease-out),
-    color var(--dur-mid) var(--ease-out);
 }
 
 ::selection {
@@ -143,28 +142,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
   margin: 0;
   color: var(--text);
-}
-
-h1 {
-  font-size: var(--text-display);
-  line-height: 1.04;
-  letter-spacing: -0.032em;
-}
-
-h2 {
-  font-size: var(--text-2xl);
-  line-height: 1.12;
-}
-
-h3 {
-  font-size: var(--text-lg);
-  line-height: 1.24;
+  text-wrap: balance;
 }
 
 p {
@@ -179,7 +159,7 @@ a {
 }
 
 button {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   cursor: pointer;
 }
 
@@ -194,11 +174,6 @@ svg {
   max-width: 100%;
 }
 
-main {
-  flex: 1;
-  width: 100%;
-}
-
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -206,25 +181,29 @@ main {
   padding-inline: var(--gutter);
 }
 
-.measure {
-  max-width: var(--measure);
-}
-
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Italic-safe line reveal wrapper (Art Yakushev gutter trick) */
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-inline: 0.38em;
+  margin-inline: -0.38em;
 }
 
 .skip-link {
   position: fixed;
   top: var(--space-3);
   left: var(--space-3);
-  z-index: 120;
+  z-index: 200;
   padding: var(--space-3) var(--space-4);
   background-color: var(--accent-fill);
   color: var(--accent-on-fill);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
   border-radius: var(--radius-sm);
   transform: translateY(-200%);
   transition: transform var(--dur-fast) var(--ease-out);
@@ -245,12 +224,10 @@ main {
   color: var(--accent-on-fill);
   border: 1px solid var(--accent-fill);
   border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   transition:
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
@@ -275,14 +252,14 @@ main {
   color: var(--text);
   background: transparent;
   border: none;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 6px;
   text-decoration-thickness: 1px;
-  cursor: pointer;
   transition:
     color var(--dur-fast) var(--ease-out),
     text-decoration-color var(--dur-fast) var(--ease-out),

@@ -1,28 +1,26 @@
 # fortuneishaku.com
 
-Personal site, essays, and active ventures of **Fortune Yusuf Ishaku** (`fortuneishaku.com`).
+Personal portfolio of **Fortune Yusuf Ishaku** — combining editorial scroll choreography (`Lenis` + `GSAP ScrollTrigger`) with a real-time 2D physics falling manifesto (`Matter.js` + `<canvas>`).
 
-## V2 architecture — The Uyo Stage & Live Archive
+## Stack & Motion Architecture
 
-- **Spatial Stage (`/`):** Full-viewport interactive stage with an architectural top tick ruler, left thesis block, right vertical monochrome plate ribbon (expanding on hover/click into an overlapping display showcase), live Uyo WAT clock, and a rolling vertical odometer. Keyboard: `Space` / `ArrowRight` / `ArrowLeft` / `Enter` / `Escape`.
-- **Two-stage `BlurHighlight`:** Sharpens prose from `blur(8px)` + `0.30` opacity on entry, sweeps ink highlights left-to-right sequentially, and applies `hoverFocus` dimming to surrounding text and sibling marks. Syncs directly with the stage slits on Home.
-- **Bespoke `PlateArt` SVGs:** Eight flat monochrome + ink-blue geometric/halftone editorial plates (`uyo`, `applift`, `writing`, `pouch`, `power`, `modools`, `community`, `motion`) shared between the Home stage, `/projects`, and `/about`.
-- **Dual Cool Tone (`Ink` / `Paper`):** Switch between Obsidian Ink dark mode and Cool Archival Paper light mode (persisted in `localStorage` with zero flash). Both meet WCAG 2.2 AA.
-- **Opt-in Web Audio sound:** Subtle tactile micro-clicks synthesized via `AudioContext` (off by default, persisted in `localStorage`, disabled under `prefers-reduced-motion`).
-- **Archive Map (`Index`) & Quick Jump (`/` or `Ctrl+K`):** Full-site map with session exploration tracking (`Explored X / 11`).
+- **Next.js (App Router, static export to `out/`)**
+- **Lenis + GSAP ScrollTrigger** (`src/components/SmoothScroll.tsx`) — inertial smooth scrolling synced to `gsap.ticker`.
+- **Falling Physics Manifesto** (`src/components/FallingManifesto.tsx`) — pinned `240svh` `<canvas>` powered by `matter-js`: letters stay crisp on entry, drop and collide into a physical pile past scroll threshold, and smoothly tween back to baseline on scroll up.
+- **Editorial Sections:**
+  1. `HeroSection` — split-character wordmark (`Sofia Sans Condensed` + italic `Newsreader`), italic-safe line masks, Uyo WAT clock, and single-DOM `text-shadow` slot-roll links.
+  2. `FallingManifesto` — Matter.js gravity & collision canvas.
+  3. `AboutSection` — scrubbed word blur-to-sharp reveal + Fortune’s About statement.
+  4. `FeaturedShowcase` — pinned 2.5D multi-plane expansion for Applift Labs.
+  5. `ProjectsSection` — scroll odometer (`24–27`), asymmetric 2-column grid, vertical media parallax, and inline brief drawers.
+  6. `ExperienceSection` — cool archival paper contrast band (`#F2F5FA`) with `mix-blend-mode: difference` header adaptation and hover preview panel.
+  7. `ContactFooter` — direct contact, monumental wordmark, and smooth scroll back to top.
 
-## Updating content (`src/content/`)
+## Swapping Content
 
-| File | Controls |
-|---|---|
-| `src/content/stage.ts` | Home stage plates, tick ruler, and odometer entries. |
-| `src/content/essays.ts` | Essays, topics, quotes, `BlurHighlight` blocks, and `/rss.xml`. |
-| `src/content/ventures.ts` | Active builds (`Applift Labs`, `Pouch`, `Power Renting`, `Modools`, `Motion Capital`). |
-| `src/content/profile.ts` | `/about` statement and Community & recognition ledger. |
-| `src/content/now.ts` | `/now` snapshot. |
-| `src/content/site.ts` | Metadata, nav, and social links. |
+Edit **`src/content/portfolio.ts`** to swap placeholder projects, update social URLs, add new experience rows, or revise the falling manifesto lines.
 
-## Scripts
+## Local Development
 
 ```powershell
 npm.cmd install
@@ -30,5 +28,3 @@ npm.cmd run dev
 npm.cmd run typecheck
 npm.cmd run build
 ```
-
-Static export writes to `out/`.

@@ -1,5 +1,5 @@
 .page {
-  padding-top: clamp(72px, 12vw, 128px);
+  padding-top: clamp(96px, 14vw, 160px);
   padding-bottom: var(--space-16);
   display: grid;
   gap: var(--space-6);
@@ -7,20 +7,22 @@
 }
 
 .code {
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
   color: var(--accent);
 }
 
 .title {
+  font-family: var(--font-display);
   font-size: var(--text-3xl);
-  line-height: 1.08;
+  font-weight: 700;
+  line-height: 0.96;
 }
 
 .copy {
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
   line-height: 1.55;
   color: var(--text-muted);
 }
@@ -28,7 +30,6 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
+  gap: var(--space-4);
   padding-top: var(--space-2);
 }

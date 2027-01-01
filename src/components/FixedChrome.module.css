@@ -1,0 +1,137 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  padding-block: var(--space-3);
+  color: var(--blend-ink);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: inherit;
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: var(--space-6);
+  pointer-events: auto;
+}
+
+.navItem {
+  font-size: var(--text-base);
+}
+
+.menuBtn {
+  pointer-events: auto;
+  min-height: 44px;
+  min-width: 64px;
+  padding-inline: var(--space-3);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.mobileDrawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  padding: var(--space-16) var(--gutter);
+}
+
+.mobileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.mobileLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+
+.mobileLink:hover {
+  color: var(--accent);
+}
+
+.edgeLeft,
+.edgeRight {
+  display: none;
+  position: fixed;
+  top: 50vh;
+  z-index: 70;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--blend-ink);
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+
+.edgeLeft {
+  left: var(--space-4);
+}
+
+.edgeRight {
+  right: var(--space-4);
+}
+
+.edgeVisible {
+  opacity: 0.72;
+}
+
+@media (min-width: 860px) {
+  .desktopNav {
+    display: flex;
+  }
+
+  .menuBtn,
+  .mobileDrawer {
+    display: none;
+  }
+}
+
+@media (min-width: 1180px) {
+  .edgeLeft,
+  .edgeRight {
+    display: block;
+  }
+}

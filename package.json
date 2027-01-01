@@ -1,8 +1,8 @@
 {
   "name": "fortuneishaku",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Personal site, essays, and active ventures of Fortune Yusuf Ishaku (fortuneishaku.com)",
+  "description": "Personal portfolio of Fortune Yusuf Ishaku — scroll choreography and interactive physics typography",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,12 +11,16 @@
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "latest",
-    "@fontsource/ibm-plex-sans": "latest",
+    "@fontsource/sofia-sans-condensed": "latest",
+    "gsap": "^3.12.7",
+    "lenis": "^1.2.3",
+    "matter-js": "^0.20.0",
     "next": "^15.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@types/matter-js": "^0.19.6",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

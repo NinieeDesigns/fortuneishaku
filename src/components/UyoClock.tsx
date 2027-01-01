@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { siteConfig } from '@/content/site';
+import { portfolio } from '@/content/portfolio';
 
 export function UyoClock() {
   const [time, setTime] = useState<string>('WAT');
@@ -11,7 +11,7 @@ export function UyoClock() {
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
-      timeZone: siteConfig.timeZone,
+      timeZone: portfolio.timeZone,
     });
 
     const update = () => {

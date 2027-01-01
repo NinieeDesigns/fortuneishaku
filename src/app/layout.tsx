@@ -1,49 +1,37 @@
 import type { Metadata, Viewport } from 'next';
+import '@fontsource/sofia-sans-condensed/600.css';
+import '@fontsource/sofia-sans-condensed/700.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
 import './globals.css';
-import { siteConfig } from '@/content/site';
-import { ExperienceProvider } from '@/lib/experience';
-import { AppShell } from '@/components/AppShell';
+import { portfolio } from '@/content/portfolio';
+import { SmoothScroll } from '@/components/SmoothScroll';
+import { FixedChrome } from '@/components/FixedChrome';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.domain),
-  title: {
-    default: `${siteConfig.fullName} — Writing and active ventures`,
-    template: `%s — ${siteConfig.fullName}`,
-  },
-  description: siteConfig.description,
+  metadataBase: new URL(portfolio.domain),
+  title: `${portfolio.name} — ${portfolio.tagline}`,
+  description: portfolio.heroStatement,
   openGraph: {
     type: 'website',
     locale: 'en_NG',
-    url: siteConfig.domain,
-    siteName: siteConfig.fullName,
-    title: `${siteConfig.fullName} — Writing and active ventures`,
-    description: siteConfig.description,
+    url: portfolio.domain,
+    siteName: portfolio.name,
+    title: `${portfolio.name} — ${portfolio.tagline}`,
+    description: portfolio.heroStatement,
   },
   twitter: {
     card: 'summary',
-    title: `${siteConfig.fullName} — Writing and active ventures`,
-    description: siteConfig.description,
-  },
-  alternates: {
-    canonical: siteConfig.domain,
-    types: {
-      'application/rss+xml': siteConfig.rssPath,
-    },
+    title: `${portfolio.name} — ${portfolio.tagline}`,
+    description: portfolio.heroStatement,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0B0D11',
+  themeColor: '#080A0F',
   width: 'device-width',
   initialScale: 1,
 };
-
-const toneInitScript = `(function(){try{var t=localStorage.getItem('fi-tone');document.documentElement.dataset.tone=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.tone='dark';}})();`;
 
 export default function RootLayout({
   children,
@@ -51,17 +39,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: toneInitScript }} />
-      </head>
+    <html lang="en">
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <ExperienceProvider>
-          <AppShell>{children}</AppShell>
-        </ExperienceProvider>
+        <SmoothScroll>
+          <FixedChrome />
+          <main id="main-content">{children}</main>
+        </SmoothScroll>
       </body>
     </html>
   );
